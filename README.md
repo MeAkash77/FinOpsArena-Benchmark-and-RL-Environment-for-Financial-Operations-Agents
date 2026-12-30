@@ -39,6 +39,806 @@ FinRobot empowers researchers, developers, and institutions to build intelligent
 
 ---
 
+
+<div align="center">
+
+<img src="figs/logo_white_background.jpg" alt="FinRobot logo" width="360"/>
+
+# FinRobot
+
+### Open-source agentic AI framework for trustworthy financial analysis
+
+**Models reason. Software computes. Agents orchestrate. Systems verify.**
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PydanticAI](https://img.shields.io/badge/PydanticAI-V2-E92063?logo=pydantic&logoColor=white)](https://ai.pydantic.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=black)](https://tauri.app/)
+[![Rust](https://img.shields.io/badge/Rust-1.77%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
+
+[![PyPI](https://img.shields.io/pypi/v/finrobot.svg)](https://pypi.org/project/finrobot/)
+[![Downloads](https://static.pepy.tech/badge/finrobot)](https://pepy.tech/project/finrobot)
+[![Desktop CI](https://github.com/AI4Finance-Foundation/FinRobot/actions/workflows/desktop-ci.yml/badge.svg)](https://github.com/AI4Finance-Foundation/FinRobot/actions/workflows/desktop-ci.yml)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](./LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/trsr8SXpW5)
+
+[Quick Start](#-quick-start) •
+[Architecture](#%EF%B8%8F-system-architecture) •
+[Tech Stack](#-tech-stack) •
+[Screenshots](#-screenshots) •
+[API](#-api-reference) •
+[Contributing](#-contributing)
+
+<br/>
+
+<img src="figs/desktop-cockpit.png" alt="FinRobot Desktop research cockpit" width="92%"/>
+
+</div>
+
+---
+
+## 📑 Table of Contents
+
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Three Generations](#-three-generations-in-one-repository)
+- [Screenshots](#-screenshots)
+- [Tech Stack](#-tech-stack)
+- [System Architecture](#%EF%B8%8F-system-architecture)
+- [Research Pipelines](#-research-pipelines)
+- [Deterministic Compute Engine](#-deterministic-compute-engine)
+- [Data Layer](#-data-layer)
+- [Analyst Skills](#-analyst-skills)
+- [Quick Start](#-quick-start)
+- [CLI Reference](#-cli-reference)
+- [Python SDK](#-python-sdk)
+- [Configuration](#%EF%B8%8F-configuration)
+- [API Reference](#-api-reference)
+- [V1: Equity Research Web App](#-v1--equity-research-web-app)
+- [V0: AutoGen Framework](#-v0--autogen-framework)
+- [Testing and CI](#-testing-and-ci)
+- [Project Structure](#-project-structure)
+- [Security](#-security)
+- [Troubleshooting](#-troubleshooting)
+- [Research Foundation](#-research-foundation)
+- [Contributing](#-contributing)
+- [Citation](#-citation)
+- [License and Disclaimer](#-license-and-disclaimer)
+
+---
+
+## 🔭 Overview
+
+**FinRobot** is an open-source AI agent platform for financial applications, maintained by the [AI4Finance Foundation](https://ai4finance.org). It combines large language models with quantitative models and deterministic computation to produce research you can check.
+
+The central design rule is simple:
+
+| Responsibility | Owner |
+|:---|:---|
+| Financial numbers (DCF, WACC, LBO, multiples, and more) | **Pure-Python code** |
+| Interpretation, debate, and report writing | **LLM agents** |
+| Sequencing, validation, and retry | **Typed pipelines** |
+| Checking the narrative against the numbers | **Audit operators** |
+
+It covers equity research, agentic trading, risk analysis, investment banking, private equity, and wealth management workflows.
+
+## ✨ Key Features
+
+- 📊 **13-chapter research reports** from a single ticker
+- 🧮 **Deterministic valuation**: DCF, DDM, LBO, comparables, SOTP, residual income, Monte Carlo
+- 🤖 **Multi-agent research** with a bull vs. bear debate and a judge
+- 🔍 **Narrative auditing** that flags text drifting from the computed figures
+- 🔌 **7 data providers** with health tracking and failover
+- 📚 **56 analyst playbooks** across seven categories
+- 🖥️ **Four interfaces**: desktop app, local web UI, CLI, and Python SDK
+- 🔐 **Bring your own key**: secrets are stored in the OS keychain (V2)
+- 🌏 **Bilingual output**: English and Simplified Chinese
+- 📈 **Backtesting** with Backtrader, including LLM-guided strategy selection
+- 💬 **10-K Q&A** using BM25 retrieval with source citations
+
+---
+
+## 🧬 Three Generations in One Repository
+
+| | 🟢 **V2: Desktop** | 🔵 **V1: Equity** | 🟡 **V0: AutoGen** |
+|:---|:---|:---|:---|
+| **Directory** | [`finrobot_desktop/`](./finrobot_desktop/) | [`finrobot_equity/`](./finrobot_equity/) | [`finrobot_autogen/`](./finrobot_autogen/) |
+| **Agent framework** | PydanticAI | OpenAI Agents SDK | Microsoft AutoGen |
+| **Status** | Production system | Self-hosted web app | Educational reference |
+| **Python** | 3.11+ | 3.9+ (some optional features need 3.11+) | 3.10 or 3.11 |
+| **Best for** | Serious research | Shareable HTML/PDF reports | Learning and reproducing the paper |
+
+```mermaid
+timeline
+    title FinRobot architecture evolution
+    V0 : AutoGen : Role-based agents and tool calling
+    V1 : OpenAI Agents SDK : Automated equity reports on the web
+    V2 : PydanticAI : Typed pipelines, deterministic compute, provenance
+```
+
+---
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="figs/desktop-workspace.png" alt="Stock workspace"/><br/><b>Stock workspace</b>: live market data beside the research verdict and valuation tools</td>
+<td width="50%"><img src="figs/desktop-report.png" alt="Research report"/><br/><b>Research report</b>: 13 chapters, price target range, confidence, and data caveats</td>
+</tr>
+<tr>
+<td><img src="figs/desktop-dcf.png" alt="DCF table"/><br/><b>DCF</b>: code-computed forecast next to the LLM narrative</td>
+<td><img src="figs/desktop-valuation.png" alt="Valuation football field"/><br/><b>Valuation</b>: football-field triangulation and explicit assumptions</td>
+</tr>
+<tr>
+<td><img src="figs/desktop-financials.png" alt="Financial analysis"/><br/><b>Financials</b>: profit cascade from revenue to net income</td>
+<td><img src="figs/desktop-data-sources.png" alt="Data sources"/><br/><b>Data sources</b>: provider health states</td>
+</tr>
+<tr>
+<td><img src="figs/equity-webapp.png" alt="V1 web app"/><br/><b>V1 web app</b>: pick a ticker, peers, and report sections</td>
+<td><img src="figs/equity-report.png" alt="V1 report"/><br/><b>V1 report</b>: rating, price target, and thesis</td>
+</tr>
+</table>
+
+<div align="center"><img src="figs/equity-charts.png" alt="V1 report charts" width="92%"/><br/><i>V1: computed charts paired with AI-written analysis</i></div>
+
+**Live sample reports (V1):**
+[NVDA](https://ai4finance-foundation.github.io/FinRobot/finrobot_equity/core/output/NVDA_Equity_Research_Report.html) ·
+[MSFT](https://ai4finance-foundation.github.io/FinRobot/finrobot_equity/core/output/MSFT_Equity_Research_Report.html) ·
+[TSLA](https://ai4finance-foundation.github.io/FinRobot/finrobot_equity/core/output/TSLA_Equity_Research_Report.html) ·
+[META](https://ai4finance-foundation.github.io/FinRobot/finrobot_equity/core/output/META_Equity_Research_Report.html) ·
+[COP](https://ai4finance-foundation.github.io/FinRobot/finrobot_equity/core/output/COP_Equity_Research_Report.html)
+
+---
+
+## 🧰 Tech Stack
+
+### Stack diagram (V2)
+
+```mermaid
+flowchart TB
+    UI["🖥️ <b>Presentation</b><br/>React 19 · TypeScript · Vite 6 · Zustand · TanStack Query · Recharts · Lingui"]
+    SH["📦 <b>Desktop shell</b><br/>Tauri 2 · Rust · PyInstaller sidecar"]
+    API["⚡ <b>Interfaces</b><br/>FastAPI · Uvicorn · Click CLI · Python SDK"]
+    AI["🤖 <b>Agent layer</b><br/>PydanticAI · Anthropic · OpenAI-compatible models"]
+    CORE["🧮 <b>Domain engine</b><br/>Typed pipelines · Pure-Python operators · BM25 · Backtrader"]
+    DATA["🔌 <b>Data</b><br/>yfinance · SEC EDGAR · FMP · Finnhub · Adanos · News · FX"]
+    STORE["💾 <b>Storage</b><br/>SQLite · OS keychain"]
+
+    UI --> SH --> API --> AI --> CORE
+    CORE --> DATA
+    CORE --> STORE
+```
+
+### Full breakdown
+
+| Layer | Technologies |
+|:---|:---|
+| **Frontend** | React 19, TypeScript 5, Vite 6, React Router 7, Zustand 5, TanStack Query 5, Recharts 3, Tailwind CSS 4, Lingui 6, AI SDK, openapi-fetch, Spline viewer |
+| **Desktop** | Tauri 2, Rust (edition 2021, 1.77.2+), PyInstaller |
+| **Backend (V2)** | Python 3.11+, FastAPI, Uvicorn, Pydantic Settings, Click, Jinja2, Matplotlib |
+| **AI (V2)** | PydanticAI 1.70+, Anthropic, OpenAI-compatible endpoints |
+| **Data (V2)** | yfinance, edgartools, FMP, Finnhub, Adanos, ddgs, rank-bm25 |
+| **Storage (V2)** | SQLite via aiosqlite, keyring |
+| **V1** | OpenAI Agents SDK, pandas, NumPy, ReportLab, SQLAlchemy, SQLite, PostgreSQL driver (pg8000) |
+| **V0** | AutoGen, LangChain, Finnhub, sec-api, PRAW, mplfinance, Backtrader, marker-pdf |
+| **Quality** | pytest, Hypothesis, Ruff, mypy (strict), Vitest, Testing Library, Playwright, ESLint, Prettier |
+| **Delivery** | GitHub Actions, uv, npm, Docker, Google Cloud Run script |
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+    U(["👤 Analyst"])
+    subgraph Clients
+        D["Desktop app"]
+        W["Web UI :5173"]
+        CLI["CLI"]
+        S["SDK"]
+    end
+    subgraph Backend["FinRobot backend"]
+        API["FastAPI :8321"]
+        ORC["Lead agent and orchestrator"]
+        PIPE["Pipeline runner"]
+        COMP["Compute engine"]
+        AUD["Audit operators"]
+        DL["Data layer: cache, validation, failover"]
+    end
+    LLM[("LLM provider")]
+    EXT[("Market and filing APIs")]
+    DB[("SQLite artifact store")]
+
+    U --> D & W & CLI & S
+    D & W --> API
+    API --> ORC --> PIPE
+    CLI & S --> PIPE
+    PIPE <--> LLM
+    PIPE --> COMP --> AUD --> DB
+    PIPE --> DL <--> EXT
+```
+
+### Multi-agent design
+
+Agent briefs are plain Markdown files in `finrobot/engine/agents/instructions/`, so behavior can be tuned without editing Python.
+
+```mermaid
+flowchart TD
+    Q["Research request"] --> LEAD["Lead agent"]
+    LEAD --> A["Data agent"]
+    A --> B["Analysis agent"]
+    B --> C["Modeling agent"]
+    C --> BULL["🐂 Bull agent"]
+    C --> BEAR["🐻 Bear agent"]
+    BULL --> J["⚖️ Judge agent"]
+    BEAR --> J
+    J --> SY["Synthesis agent"]
+    SY --> RP["Report agent"]
+    RP --> OUT["Traceable research artifact"]
+```
+
+*This is a conceptual view of the agent roles. Each pipeline defines its own step order.*
+
+---
+
+## 🔄 Research Pipelines
+
+| Pipeline | Command | Output |
+|:---|:---|:---|
+| Equity research | `finrobot research AAPL` | 13-chapter research artifact |
+| Discounted cash flow | `finrobot dcf MSFT` | DCF (switches to DDM where appropriate) |
+| Dividend discount | `finrobot ddm JPM` | DDM valuation |
+| Leveraged buyout | `finrobot lbo DELL` | LBO model |
+| Comparables | `finrobot comps NVDA --peers AMD,INTC` | Peer multiples |
+| Earnings | `finrobot earnings TSLA` | Earnings review |
+| IC memo | `finrobot ic-memo TSLA` | Investment committee memo |
+
+### Inside the equity research pipeline
+
+```mermaid
+flowchart LR
+    S1["1. Data collection"] --> S2["2. Catalyst analysis"]
+    S2 --> S3["3. Peer analysis"]
+    S3 --> S4["4. Financial modeling"]
+    S4 --> S5["5. Ownership and governance"]
+    S5 --> S6["6. Technical analysis"]
+    S6 --> S7["7. Thesis"]
+    S7 --> S8["8. Report"]
+```
+
+Each step has a validator. Data collection is marked critical, so the run stops if it fails instead of continuing with missing inputs.
+
+### Report chapters
+
+Cover · Investment Thesis · Company Overview · Financial Analysis · Valuation · Recent News · Sensitivity · Catalysts · Technical & Advanced · Competitive Landscape · Financial Data · Ownership & Governance · Disclaimer
+
+---
+
+## 🧮 Deterministic Compute Engine
+
+Located in `finrobot_desktop/finrobot/engine/compute/`. No model is involved in these calculations.
+
+| Group | Count | Modules |
+|:---|:---:|:---|
+| **Valuation and analysis operators** | 26 | `dcf`, `ddm`, `lbo`, `multiples`, `monte_carlo`, `sotp`, `residual_income`, `wacc`, `peer_screen`, `forward_estimates`, `fx_normalize`, `ownership`, `catalyst`, `signal`, `valuation_synthesis`, and others |
+| **Audit operators** | 6 | `currency_caliber`, `ev_bridge`, `narrative_divergence`, `narrative_numeric_grounding`, `sector_sign`, `ttm_period` |
+| **Coordinators** | 7 | `extractor`, `historical_extractor`, `segment_extractor`, `market`, `news`, `dcf_seed`, `technical_payload` |
+
+```mermaid
+flowchart LR
+    A["Raw provider data"] --> B["Validate and normalize"]
+    B --> C["Coordinators build inputs"]
+    C --> D["Operators compute"]
+    D --> E["LLM narrates"]
+    E --> F{"Audit: does text match numbers?"}
+    F -->|Yes| G["Publish artifact"]
+    F -->|No| H["Flag warning"]
+    H --> G
+```
+
+---
+
+## 🔌 Data Layer
+
+| Provider | Purpose | Key needed |
+|:---|:---|:---:|
+| yfinance | Prices and fundamentals | No |
+| SEC EDGAR | Filings and XBRL | No (requires a contact identity) |
+| Financial Modeling Prep | Statements, metrics, peers | Yes |
+| Finnhub | Market data and news | Yes |
+| Adanos | Retail sentiment | Yes |
+| News aggregator | Company news | No |
+| FX | Currency conversion | No |
+
+The layer also provides response caching, a symbol index, quote batching, SEC holdings sync, and validation that rejects malformed payloads before they reach the compute engine.
+
+---
+
+## 📚 Analyst Skills
+
+| Category | Skills | Examples |
+|:---|:---:|:---|
+| Financial analysis | 11 | DCF model, LBO model, 3-statement model, comps |
+| Private equity | 10 | Due diligence, IC memo, returns analysis |
+| Equity research | 9 | Initiating coverage, earnings analysis, morning note |
+| Investment banking | 9 | CIM builder, pitch deck, merger model |
+| LSEG partner | 8 | Bond relative value, FX carry, swap curve |
+| Wealth management | 6 | Financial plan, portfolio rebalance |
+| S&P Global partner | 3 | Tear sheet, funding digest |
+
+The skills are converted from Anthropic's [financial-services-plugins](https://github.com/anthropics/financial-services-plugins). See [`skills/ATTRIBUTION.md`](./finrobot_desktop/skills/ATTRIBUTION.md) for details.
+
+```bash
+finrobot skill list
+finrobot skill search "valuation"
+```
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+| Tool | Version | Needed for |
+|:---|:---|:---|
+| Python | 3.11+ | V2 |
+| [uv](https://docs.astral.sh/uv/) | Latest | V2 |
+| Node.js | 22 or 24 (`>=22 <26`) | Web UI and desktop |
+| Rust and Tauri CLI | 1.77.2+ | Building the desktop app |
+| LLM API key | Anthropic or OpenAI-compatible | AI analysis and chat |
+
+```bash
+git clone --recurse-submodules https://github.com/AI4Finance-Foundation/FinRobot.git
+cd FinRobot
+```
+
+### Option A: Desktop app (macOS, Apple Silicon)
+
+1. Download the `.dmg` from the [v0.1.0 release](https://github.com/AI4Finance-Foundation/FinRobot/releases/tag/desktop-v0.1.0).
+2. Drag **FinRobot** into **Applications**.
+3. The app is not notarized yet. If macOS blocks it, clear the quarantine flag:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/FinRobot.app
+   ```
+4. Open **Settings** and add your LLM API key.
+
+### Option B: Local web UI
+
+```bash
+cd finrobot_desktop
+uv sync
+(cd desktop && npm install)
+./dev.sh                      # open http://localhost:5173
+```
+
+> ⚠️ `dev.sh` stops any FinRobot backend or Vite process already using ports `8321` and `5173`. On Windows, run it inside WSL.
+
+### Option C: Command line
+
+```bash
+cd finrobot_desktop
+uv sync
+uv run finrobot research AAPL
+```
+
+The CLI reads the same stored settings and keys as the app. It does **not** read a `.env` file for these.
+
+### Option D: Build the desktop app from source
+
+```bash
+cd finrobot_desktop
+uv sync --extra package
+bash desktop/src-tauri/sidecar/build.sh   # freeze the Python backend
+cd desktop
+npm install
+cargo tauri dev                           # debug
+cargo tauri build                         # release bundle
+```
+
+For live backend reloading inside the native window, use `./dev.sh --app`.
+
+---
+
+## 💻 CLI Reference
+
+| Command | Description |
+|:---|:---|
+| `finrobot run "<question>"` | Quick financial question |
+| `finrobot research <TICKER>` | Full research artifact |
+| `finrobot dcf <TICKER> [--force-dcf]` | DCF valuation |
+| `finrobot ddm <TICKER>` | Dividend discount model |
+| `finrobot lbo <TICKER>` | LBO analysis |
+| `finrobot comps <TICKER> --peers A,B` | Comparable companies |
+| `finrobot earnings <TICKER>` | Earnings analysis |
+| `finrobot ic-memo <TICKER>` | IC memo |
+| `finrobot analyze <TICKER> <TYPE>` | `balance`, `cashflow`, `competitors`, `income`, `overview`, `risk` |
+| `finrobot ask <TICKER> "<question>"` | Cited Q&A over the latest 10-K |
+| `finrobot backtest <TICKER> --start YYYY-MM-DD --end YYYY-MM-DD` | Backtest (needs `uv sync --extra backtest`) |
+| `finrobot skill list` / `search <query>` | Browse skills |
+| `finrobot serve [--reload]` | Run the API only |
+
+Most analysis commands accept `--model provider:model_id` (for example `anthropic:claude-sonnet-4-6`). Pipeline commands also accept `--lang en|zh`.
+
+```bash
+# Backtest an SMA crossover and save the equity curve
+finrobot backtest AAPL --start 2023-01-01 --end 2024-12-31 \
+  --params '{"fast":10,"slow":30}' --save-chart equity.png
+```
+
+---
+
+## 🐍 Python SDK
+
+```python
+from finrobot import FinRobot
+
+# Synchronous
+agent = FinRobot(model="anthropic:claude-sonnet-4-6")
+result = agent.research("AAPL")
+print(result.format_summary())
+```
+
+```python
+# Asynchronous
+async with FinRobot() as agent:
+    result = await agent.aresearch("AAPL")
+```
+
+Tutorial notebooks are in [`finrobot_desktop/tutorials/`](./finrobot_desktop/tutorials/): equity research, DCF valuation, backtesting, and RAG Q&A.
+
+> ℹ️ V0 and V2 both import as `finrobot`. Install them in **separate virtual environments**.
+
+---
+
+## ⚙️ Configuration
+
+### V2
+
+Configure the model, keys, language, and SEC identity on the **Settings** page. Preferences are saved in `settings.json` and secrets in the OS keychain.
+
+| Setting | Notes |
+|:---|:---|
+| Model | `<provider>:<model_id>`. Empty on first launch |
+| LLM providers | Anthropic and OpenAI built in. Add others as OpenAI-compatible endpoints |
+| Data keys | FMP, Finnhub, Alpha Vantage, Adanos (all optional) |
+| SEC identity | Replace the placeholder to enable SEC EDGAR data |
+| Language | `en` or `zh` |
+
+Infrastructure environment variables:
+
+| Variable | Purpose |
+|:---|:---|
+| `FINROBOT_SKILLS_DIR` | Override the skills directory |
+| `FINROBOT_CACHE_DB_PATH` | Override the cache database path |
+| `FINROBOT_BACKTEST_STRATEGY_MODULE_PREFIXES` | Allow custom strategy modules (off by default) |
+
+---
+
+## 📡 API Reference
+
+The V2 backend runs on `127.0.0.1:8321`. Interactive documentation is at `/docs` when running from source in development.
+
+| Area | Endpoints |
+|:---|:---|
+| **Health** | `GET /health`, `GET /api/health/quotes-warmed` |
+| **Chat** | `POST /chat`, `GET /api/chat/sessions`, `GET`/`DELETE /api/chat/sessions/{id}` |
+| **Runs** | `POST`/`GET /api/runs`, `GET /api/runs/{id}`, `POST /api/runs/{id}/cancel`, `GET /api/runs/events`, `GET /api/runs/{id}/events` |
+| **Artifacts** | `GET /api/artifacts`, `GET`/`DELETE /api/artifacts/{id}`, `GET /api/artifacts/{a}/diff/{b}`, `GET /api/artifacts/by-ticker/{ticker}/timeline`, `POST /api/artifacts/{id}/view` |
+| **Compute** | `POST /api/compute/{wacc,dcf,dcf-sensitivity,lbo,monte-carlo,sniper}` and others |
+| **Data** | `/api/data/…`, `/api/valuation/…`, `GET /api/sentiment/{ticker}`, `GET /api/search/symbols` |
+| **Coverage** | `GET /api/coverage/groups`, `GET …/{id}/overview`, `POST …/{id}/runs`, `POST /api/coverage/studied-tickers/members` |
+| **Dashboard** | `GET /api/dashboard/hit-rate`, `GET /api/dashboard/recent-research` |
+| **SEC holdings** | `GET /api/sec-holdings/status`, `POST /api/sec-holdings/refresh` |
+| **Settings** | `GET`/`PUT /api/settings`, `POST /api/settings/{clear-secret,test-provider,test-data-provider}`, `GET /api/settings/provider-health` |
+
+Regenerate the typed frontend client after API changes:
+
+```bash
+cd finrobot_desktop/desktop && npm run generate:api
+```
+
+---
+
+## 🌐 V1 — Equity Research Web App
+
+```mermaid
+flowchart LR
+    T["Ticker and peers"] --> A["FMP data"]
+    A --> B["Metrics and 3-year forecast"]
+    B --> C["8 writing agents"]
+    C --> D["Charts and HTML report"]
+    D --> E["Optional PDF"]
+```
+
+**Agents:** tagline, company overview, investment overview, valuation overview, risks, competitor analysis, major takeaways, news summary.
+
+### Run locally
+
+```bash
+cp finrobot_equity/core/config/config.ini.example finrobot_equity/core/config/config.ini
+# Add fmp_api_key and openai_api_key
+./finrobot_equity/deploy.sh start          # http://127.0.0.1:8001
+```
+
+Other commands: `stop`, `restart`, `status`, `install`.
+
+Manual alternative:
+
+```bash
+python3 -m venv venv && source venv/bin/activate
+pip install -r finrobot_equity/requirements.txt
+python finrobot_equity/run_web_app.py
+```
+
+### Run with Docker
+
+```bash
+docker build -t finrobot-equity .
+docker run -p 127.0.0.1:8001:8001 finrobot-equity
+```
+
+> 🔒 `.dockerignore` does not currently exclude `config.ini`. If that file exists locally, your keys are copied into the image. Do not push such an image to a registry.
+
+For Google Cloud Run, see `finrobot_equity/deploy.gcloud.sh`.
+
+### Command-line pipeline
+
+```bash
+python finrobot_equity/core/src/generate_financial_analysis.py \
+  --company-ticker NVDA --company-name "NVIDIA Corporation" \
+  --config-file finrobot_equity/core/config/config.ini \
+  --peer-tickers AMD INTC --generate-text-sections
+```
+
+Then render with `create_equity_report.py`. The full argument list is in the [V1 README](./finrobot_equity/README.md).
+
+### Web environment variables
+
+| Variable | Default | Purpose |
+|:---|:---|:---|
+| `WEB_HOST` / `WEB_PORT` | `127.0.0.1` / `8001` | Bind address (`deploy.sh`) |
+| `DATABASE_URL` | local SQLite | Database connection |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | none | GitHub OAuth |
+| `FINROBOT_ADMIN_EMAIL` | `admin@finrobot.com` | Initial admin |
+| `FINROBOT_ADMIN_EMAILS` | none | Extra admins |
+| `FINROBOT_ADMIN_PASSWORD` | random | Printed on first start if unset |
+| `ADANOS_API_KEY`, `ADANOS_BASE_URL` | none | Retail sentiment |
+| `ALPHAVANTAGE_API_KEY` | none | Income statement fallback |
+
+---
+
+## 🧪 V0 — AutoGen Framework
+
+The original library behind the [FinRobot paper](https://arxiv.org/abs/2405.14767). Use it for learning and experiments.
+
+```bash
+conda create -n finrobot-v0 python=3.10
+conda activate finrobot-v0
+pip install -e .                 # from the repository root, or: pip install -U finrobot
+
+cd finrobot_autogen
+cp OAI_CONFIG_LIST_sample OAI_CONFIG_LIST
+cp config_api_keys_sample config_api_keys
+```
+
+| Component | Contents |
+|:---|:---|
+| **Roles** | Software Developer, Data Analyst, Programmer, Accountant, Statistician, IT Specialist, Financial Analyst, AI Engineer, Market Analyst, Expert Investor |
+| **Workflows** | `SingleAssistant`, `SingleAssistantRAG`, `SingleAssistantShadow`, `MultiAssistant`, `MultiAssistantWithLeader` |
+| **Data** | Finnhub, FMP, yfinance, SEC EDGAR, Reddit, FinNLP, earnings calls |
+| **Tools** | Analysis, charting, quantitative backtesting, RAG, PDF reports |
+
+**Tutorials:** annual report generation, market forecasting, RAG over filings and earnings calls, Ollama local models, trade strategy, OpenBB, and multimodal chart agents. See [`finrobot_autogen/`](./finrobot_autogen/).
+
+---
+
+## ✅ Testing and CI
+
+```bash
+# V2 backend
+cd finrobot_desktop
+uv sync --extra dev
+uv run pytest tests/                    # live-API tests skipped by default
+uv run pytest -m integration            # live APIs and LLM
+uv run ruff check . && uv run mypy finrobot
+
+# V2 frontend
+cd desktop
+npm test && npm run lint && npm run format:check
+npm run e2e                             # Playwright
+
+# V1
+cd ../..
+pytest finrobot_equity/core/tests/
+```
+
+GitHub Actions ([`desktop-ci.yml`](./.github/workflows/desktop-ci.yml)):
+
+| Job | Matrix | Steps |
+|:---|:---|:---|
+| Backend | Python 3.11, 3.12 | Ruff lint, format check, mypy strict, unit tests |
+| Frontend | Node 22, 24 | ESLint, format and i18n check, Vitest, build |
+
+---
+
+## 📁 Project Structure
+
+```text
+FinRobot/
+├── finrobot_desktop/              # V2: production system
+│   ├── finrobot/                  # Python backend
+│   │   ├── engine/                #   agents, pipelines, compute, data, skills, backtest
+│   │   ├── routes/                #   FastAPI endpoints
+│   │   ├── artifact/              #   report store, contracts, semantic diff
+│   │   ├── audit/                 #   transcripts and persistence
+│   │   ├── coverage/              #   watchlists
+│   │   ├── obs/                   #   logging and observability
+│   │   └── cli.py, server.py, sdk.py, config.py, auth.py
+│   ├── desktop/                   # React frontend (src/) and Tauri shell (src-tauri/)
+│   ├── skills/                    # 56 analyst playbooks
+│   ├── tests/  scripts/  tutorials/
+│   └── pyproject.toml, uv.lock, dev.sh
+├── finrobot_equity/               # V1: web report generator
+│   ├── core/                      # analysis engine, agents, sample output, tests
+│   ├── web_app/                   # FastAPI app, auth, admin, database
+│   └── run_web_app.py, deploy.sh, deploy.gcloud.sh
+├── finrobot_autogen/              # V0: AutoGen library
+│   ├── finrobot/                  # agents, data_source, functional
+│   ├── tutorials_beginner/  tutorials_advanced/
+│   └── experiments/  configs/  report/
+├── figs/                          # images
+├── .github/workflows/             # CI
+├── Dockerfile                     # V1 container
+├── setup.py                       # PyPI packaging (V0 and V1)
+└── LICENSE, NOTICE, TRADEMARK_POLICY.md, CONTRIBUTING.md
+```
+
+---
+
+## 🔐 Security
+
+- Never commit `config.ini`, `OAI_CONFIG_LIST`, or `config_api_keys`.
+- The desktop app protects its local API with a per-launch capability token.
+- **Browser mode (`dev.sh`) has no API authentication.** It listens on loopback only, but other processes on your machine can reach it. Avoid it on shared computers.
+- Change or record the V1 admin password, and put the app behind HTTPS before exposing it.
+- Custom backtest strategy modules execute code on import and are disabled by default.
+
+---
+
+## 🩺 Troubleshooting
+
+| Problem | Solution |
+|:---|:---|
+| "Configure your API key" notice | Add a key and choose a model in **Settings** |
+| macOS says the app is damaged | `xattr -cr /Applications/FinRobot.app` |
+| Frontend fails on Node 20 or 26 | Use Node 22 or 24 |
+| Web UI backend does not start | Check `/tmp/finrobot-backend.log` |
+| Backend edits do not appear in `cargo tauri dev` | Rebuild the sidecar, or use `./dev.sh --app` |
+| SEC data unavailable | Set a real SEC identity in Settings |
+| `dev` tools vanished after `uv sync` | Run `uv sync --extra dev` |
+| FMP returns 402 or 403 in V1 | See the fallback options in the [V1 README](./finrobot_equity/README.md) |
+| `FinNLP/` folder is empty | `git submodule update --init --recursive` |
+
+---
+
+## 🎓 Research Foundation
+
+The whitepaper describes a four-layer framework:
+
+```mermaid
+flowchart TB
+    A["Financial AI Agents: Chain-of-Thought, forecasting, document and trading agents"]
+    B["Financial LLM Algorithms: domain-tuned models"]
+    C["LLMOps and DataOps: task-aware model selection"]
+    D["Multi-source Foundation Models: plug-and-play LLMs"]
+    A --> B --> C --> D
+```
+
+- **Agent loop:** Perception (market data and news), then Brain (LLM reasoning), then Action (tools, reports, alerts).
+- **Smart Scheduler:** director agent, agent registration, agent adaptor, and task manager.
+
+📄 [arXiv paper](https://arxiv.org/abs/2405.14767) · 📖 [Technical blueprint](https://ai4finance.org/research/finrobot-open-source-ai-agent.html)
+
+### Related reading
+
+- [Agent AI: Surveying the Horizons of Multimodal Interaction](https://arxiv.org/abs/2401.03568)
+- [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)
+- [The Rise and Potential of LLM Based Agents: A Survey](https://arxiv.org/abs/2309.07864)
+- [LLM-Agent-Paper-List](https://github.com/WooooDyy/LLM-Agent-Paper-List)
+- [LLM Empowered Agent-based Modeling and Simulation](https://arxiv.org/abs/2312.11970)
+- [A Survey on LLM-based Autonomous Agents](https://arxiv.org/abs/2308.11432)
+- [FinAgent: A Multimodal Foundation Agent for Financial Trading](https://arxiv.org/abs/2402.18485)
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+1. Fork the repository and create a branch: `git checkout -b feature/my-change`
+2. Add tests and run the checks above.
+3. Sign off your commit (DCO): `git commit -s -m "Add my change"`
+4. Open a pull request against `master`.
+
+Do not include secrets or unlicensed data. Questions are welcome on [Discord](https://discord.gg/trsr8SXpW5).
+
+---
+
+## 📝 Citation
+
+```bibtex
+@article{yang2024finrobot,
+  title   = {FinRobot: An Open-Source AI Agent Platform for Financial Applications using Large Language Models},
+  author  = {Yang, Hongyang and Zhang, Boyu and Wang, Neng and Guo, Cheng and Zhang, Xiaoli and Lin, Likun and Wang, Junlin and Zhou, Tianyu and Guan, Mao and Zhang, Runjia and Wang, Christina Dan},
+  journal = {arXiv preprint arXiv:2405.14767},
+  year    = {2024},
+  doi     = {10.48550/arXiv.2405.14767},
+  url     = {https://arxiv.org/abs/2405.14767}
+}
+
+@inproceedings{zhou2024finrobot,
+  title     = {FinRobot: {AI} Agent for Equity Research and Valuation with Large Language Models},
+  author    = {Tianyu Zhou and Pinqiao Wang and Yilin Wu and Hongyang Yang},
+  booktitle = {ICAIF 2024: The 1st Workshop on Large Language Models and Generative AI for Finance},
+  year      = {2024}
+}
+
+@inproceedings{han2024enhancing,
+  title     = {Enhancing Investment Analysis: Optimizing AI-Agent Collaboration in Financial Research},
+  author    = {Han, Xuewen and Wang, Neng and Che, Shangkun and Yang, Hongyang and Zhang, Kunpeng and Xu, Sean Xin},
+  booktitle = {ICAIF 2024: Proceedings of the 5th ACM International Conference on AI in Finance},
+  pages     = {538--546},
+  year      = {2024}
+}
+```
+
+---
+
+## 📜 License and Disclaimer
+
+Released under the [Apache License 2.0](./LICENSE). Copyright © 2024-2026 AI4Finance Foundation. See [NOTICE](./NOTICE).
+
+**FinRobot™** and **AI4Finance™** are trademarks governed by the [Trademark Policy](./TRADEMARK_POLICY.md). Commercial trademark inquiries: contact@ai4finance.org
+
+> **Disclaimer:** This software and its AI-generated reports are for research and education. They are not financial advice or recommendations for live trading. Consult a qualified professional before making investment decisions.
+
+<div align="center">
+
+---
+
+⭐ **If FinRobot helps your work, please consider giving it a star.**
+
+[⬆ Back to top](#finrobot)
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Where to start
 
 FinRobot is three projects sharing one financial domain layer. They are not three versions of the same thing competing for your attention — they serve different purposes.
